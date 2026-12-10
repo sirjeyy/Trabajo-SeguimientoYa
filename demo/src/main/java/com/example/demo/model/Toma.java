@@ -1,4 +1,4 @@
-package com.example.seguimientoya.model;
+package com.example.demo.model;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
