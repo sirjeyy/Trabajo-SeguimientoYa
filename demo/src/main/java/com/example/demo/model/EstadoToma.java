@@ -1,4 +1,4 @@
-package com.example.seguimientoya.model;
+package com.example.demo.model;
 
 /**
  * Estados de una toma según la máquina de estados del apartado 8.2.
