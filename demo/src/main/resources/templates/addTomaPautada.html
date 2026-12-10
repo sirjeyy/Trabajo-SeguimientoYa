@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Añadir toma pautada</title>
+<link th:href="@{/tomaPautada.css}" rel="stylesheet" />
+</head>
+<body>
+	<h1>Añadir toma pautada</h1>
+
+	<form th:action="@{/tomaPautada}" th:object="${tomaPautada}" th:method="post">
+		<p>Paciente: <input type="text" th:field="*{paciente}" required /></p>
+		<p>Fármaco: <input type="text" th:field="*{farmaco}" required /></p>
+		<p>Hora: <input type="time" th:field="*{horaPautada}" required /></p>
+		<p>Compartimento: <input type="number" min="1" max="28" th:field="*{compartimento}" required /></p>
+		<p>Días (L,M,X,J,V,S,D): <input type="text" th:field="*{diasSemana}" placeholder="L,M,X,J,V,S,D" required /></p>
+		<p>Fecha inicio: <input type="date" th:field="*{fechaInicio}" required /></p>
+		<p>Fecha fin: <input type="date" th:field="*{fechaFin}" /></p>
+		<p><input class="boton" type="submit" value="Crear toma pautada" />
+		<input class="boton" type="reset" value="Reset" /></p>
+	</form>
+	<a th:href="@{/}">Atrás</a>
+</body>
+</html>

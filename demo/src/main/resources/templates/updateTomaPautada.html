@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<title>Editar toma pautada</title>
+<link th:href="@{/tomaPautada.css}" rel="stylesheet" />
+</head>
+<body>
+	<h1>Editar toma pautada</h1>
+	<form th:object="${tomaPautada}" th:action="@{/tomaPautada}" th:method="put" style="margin: 10px">
+		<p><label>ID</label> <input type="number" th:field="*{id}" readonly /></p>
+		<p><label>Paciente</label> <input type="text" th:field="*{paciente}" required /></p>
+		<p><label>Fármaco</label> <input type="text" th:field="*{farmaco}" required /></p>
+		<p><label>Hora</label> <input type="time" th:field="*{horaPautada}" required /></p>
+		<p><label>Compartimento</label> <input type="number" min="1" max="28" th:field="*{compartimento}" required /></p>
+		<p><label>Días</label> <input type="text" th:field="*{diasSemana}" placeholder="L,M,X,J,V,S,D" required /></p>
+		<p><label>Fecha inicio</label> <input type="date" th:field="*{fechaInicio}" required /></p>
+		<p><label>Fecha fin</label> <input type="date" th:field="*{fechaFin}" /></p>
+
+		<button class="boton" type="submit">Guardar</button>
+		<a th:href="@{/listTomaPautada}">Atrás</a>
+	</form>
+</body>
+</html>
