@@ -7,6 +7,7 @@ import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
@@ -15,6 +16,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.model.TomaPautada;
 import com.example.demo.model.TomaPautadaService;
+
+import jakarta.servlet.http.HttpServletResponse;
 
 @RestController
 public class TomaPautadaController {
@@ -44,13 +47,14 @@ public class TomaPautadaController {
     }
 
     @PostMapping(value = "/tomaPautada", consumes = {MediaType.APPLICATION_FORM_URLENCODED_VALUE})
-    public ResponseEntity<?> saveHTML(TomaPautada tomaPautada) {
+    public ResponseEntity<?> saveHTML(@ModelAttribute("tomaPautada") TomaPautada tomaPautada, HttpServletResponse response) {
         try{
             tomaPautadaService.addTomaPautada(tomaPautada);
+            response.sendRedirect("/listTomaPautada");
             return ResponseEntity.ok().body("Una nueva toma pautada se ha anyadido");
         }
         catch(Exception e){
-            return ResponseEntity.internalServerError().body("Error al anyadir la toma pautada");
+            return ResponseEntity.internalServerError().body("Error al anyadir la toma pautada: " + e.getMessage());
         }
     }
 
@@ -62,6 +66,18 @@ public class TomaPautadaController {
         }
         catch(Exception e){
             return ResponseEntity.internalServerError().body("Error al actualizar la toma pautada");
+        }
+    }
+
+    @PutMapping(value = "/tomaPautada", consumes = {MediaType.APPLICATION_FORM_URLENCODED_VALUE})
+    public ResponseEntity<?> updateHTML(@ModelAttribute("tomaPautada") TomaPautada tomaPautada, HttpServletResponse response) {
+        try{
+            tomaPautadaService.updateTomaPautada(tomaPautada);
+            response.sendRedirect("/listTomaPautada");
+            return ResponseEntity.ok().body("La toma pautada se ha actualizado");
+        }
+        catch(Exception e){
+            return ResponseEntity.internalServerError().body("Error al actualizar la toma pautada: " + e.getMessage());
         }
     }
 
@@ -84,6 +100,18 @@ public class TomaPautadaController {
         }
         catch(Exception e){
             return ResponseEntity.internalServerError().body("Error al eliminar la toma pautada");
+        }
+    }
+
+    @DeleteMapping(value = "/tomaPautada/{id}", consumes = {MediaType.APPLICATION_FORM_URLENCODED_VALUE})
+    public ResponseEntity<?> deleteHTML(@PathVariable("id") Long id, HttpServletResponse response) {
+        try{
+            tomaPautadaService.removeTomaPautadaID(id);
+            response.sendRedirect("/listTomaPautada");
+            return ResponseEntity.ok().body("La toma pautada se ha eliminado");
+        }
+        catch(Exception e){
+            return ResponseEntity.internalServerError().body("Error al eliminar la toma pautada: " + e.getMessage());
         }
     }
 }
