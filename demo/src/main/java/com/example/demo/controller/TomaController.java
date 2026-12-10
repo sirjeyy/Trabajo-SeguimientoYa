@@ -1,7 +1,7 @@
-package com.example.seguimientoya.controller;
+package com.example.demo.controller;
 
-import com.example.seguimientoya.model.EstadoToma;
-import com.example.seguimientoya.model.Toma;
+import com.example.demo.model.EstadoToma;
+import com.example.demo.model.Toma;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
